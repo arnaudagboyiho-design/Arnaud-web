@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Architecture du site Arnaud — Guide complet</title>
+<style>
+body { font-family: Georgia, serif; max-width: 900px; margin: 0 auto; padding: 40px 20px; line-height: 1.8; color: #333; background: #f9f9f9; }
+h1 { color: #1A6B3A; font-size: 36px; margin-bottom: 10px; }
+h2 { color: #0E150B; font-size: 24px; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #1A6B3A; padding-bottom: 8px; }
+h3 { color: #1A6B3A; font-size: 18px; margin-top: 24px; }
+code { background: #f0f0f0; padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+pre { background: #f0f0f0; padding: 16px; border-radius: 8px; overflow-x: auto; }
+.box { background: white; padding: 24px; border-radius: 8px; border-left: 4px solid #1A6B3A; margin: 20px 0; }
+.warning { border-left-color: #D4920C; background: #FEF5E0; }
+.success { border-left-color: #1A6B3A; background: #E8F5EE; }
+.file-list { background: #f0f0f0; padding: 16px; border-radius: 8px; }
+.file { margin: 8px 0; font-family: monospace; }
+ul { margin: 12px 0 12px 24px; }
+li { margin: 6px 0; }
+</style>
+</head>
+<body>
+
+<h1>🌐 Architecture du site Arnaud</h1>
+<p><strong>Guide complet de la structure, des pages et de l'expansion du site multi-activités</strong></p>
+
+<div class="box success">
+<strong>✅ Statut actuel :</strong> Homepage complète créée avec les 2 activités présentées. Prête à être étendue.
+</div>
+
+---
+
+<h2>1. Vue d'ensemble du site</h2>
+
+<p>Le site présente <strong>2 univers distincts mais complémentaires</strong> sous l'identité d'Arnaud AGBOYIHO :</p>
+
+<ul>
+  <li><strong>ArnaudPro Docs</strong> — Services de production documentaire IA (orientation B2B PME/ONG)</li>
+  <li><strong>Vaudou Heritage Tours</strong> — Tourisme culturel premium (orientation B2C diaspora)</li>
+</ul>
+
+<p>Le site fonctionne en <strong>hub centralisé</strong> (homepage + sections) avec possible extension vers un <strong>système multi-pages complet</strong> (blog, pages détaillées, etc.).</p>
+
+---
+
+<h2>2. Structure des fichiers (actuelle + proposée)</h2>
+
+<div class="file-list">
+<strong>Fichiers créés :</strong>
+<div class="file">📄 site_arnaud_home.html → Homepage principale</div>
+<div class="file">📄 portfolio_arnaud.html → Portfolio détaillé (services ArnaudPro Docs)</div>
+
+<strong>À créer :</strong>
+<div class="file">📄 blog.html → Actualités & articles</div>
+<div class="file">📄 tarifs.html → Page tarifs détaillés (ArnaudPro + Tours)</div>
+<div class="file">📄 a-propos.html → Histoire, équipe, vision</div>
+<div class="file">📄 galerie.html → Réalisations complètes + filtre</div>
+<div class="file">📄 contact.html → Formulaire contact + carte Ouidah</div>
+<div class="file">📄 tours-packages.html → Détail des 3 packages Vaudou Heritage</div>
+<div class="file">📄 css/style.css → CSS partagé (optional, si tu passes à multi-fichiers)</div>
+</div>
+
+---
+
+<h2>3. Navigation & structure logique</h2>
+
+<pre>
+HOME (site_arnaud_home.html)
+  ├─ ArnaudPro Docs [section]
+  │   └─→ Lien vers portfolio_arnaud.html
+  │   └─→ Lien vers tarifs.html#docs
+  │
+  ├─ Vaudou Heritage Tours [section]
+  │   └─→ Lien vers tours-packages.html
+  │   └─→ Lien vers tarifs.html#tours
+  │
+  └─ CTA WhatsApp [toutes pages]
+       └─→ +229 01 63 58 14 57
+
+PAGES DÉTAILS
+  ├─ portfolio_arnaud.html (Services ArnaudPro)
+  │   ├─ Qui suis-je
+  │   ├─ Compétences
+  │   ├─ Expériences
+  │   ├─ Services détaillés
+  │   ├─ Formulaire devis
+  │   └─ Retour à home
+  │
+  ├─ tours-packages.html (Packages Vaudou Heritage)
+  │   ├─ Présentation générale
+  │   ├─ 3 packages détaillés (Découverte/Immersion/Royale)
+  │   ├─ Témoignages
+  │   ├─ Réservation WhatsApp
+  │   └─ Retour à home
+  │
+  ├─ tarifs.html
+  │   ├─ Tarifs ArnaudPro (6 services)
+  │   ├─ Tarifs Vaudou Heritage (3 packages)
+  │   ├─ Options & suppléments
+  │   └─ FAQ pricing
+  │
+  ├─ blog.html
+  │   ├─ Articles actualités
+  │   ├─ Conseils & astuces (documents, tourisme)
+  │   ├─ Récits de clients
+  │   └─ Archive chronologique
+  │
+  ├─ galerie.html
+  │   ├─ Filtres (Docs / Tours / Tous)
+  │   ├─ Galerie images/réalisations
+  │   ├─ Descriptions des projets
+  │   └─ Call-to-action lire plus
+  │
+  ├─ a-propos.html
+  │   ├─ Bio Arnaud complète
+  │   ├─ Parcours académique
+  │   ├─ Valeurs & mission
+  │   ├─ Timeline réalisations
+  │   └─ Témoignages clients
+  │
+  └─ contact.html
+      ├─ Formulaire contact complet
+      ├─ Carte Ouidah (localisation)
+      ├─ Horaires & disponibilités
+      ├─ Links réseaux
+      └─ FAQ contact
+</pre>
+
+---
+
+<h2>4. Kit de design cohérent à réutiliser</h2>
+
+<p>Toutes les pages doivent utiliser les mêmes tokens de couleur et typographie :</p>
+
+<pre>
+COULEURS (drapeau Bénin)
+--vert:  #1A6B3A (primaire)
+--jaune: #D4920C (accent)
+--rouge: #B83229 (alerte/urgence)
+--noir:  #0E150B (text)
+--gris:  #5A574F (muted)
+--blanc: #FFFFFF
+--fond:  #F8F6F2 (beige clair)
+--trait: #DDD8CD (borders)
+
+TYPO
+Display: 'Cormorant Garamond', serif (titres h1-h2)
+Brand: 'Plus Jakarta Sans', sans-serif (boutons, highlights)
+Body: 'Inter', sans-serif (texte courant)
+Mono: 'JetBrains Mono' (labels, codes, data)
+
+COMPOSANTS RÉUTILISABLES
+✓ Navigation (sticky, avec WhatsApp)
+✓ Footer (4 colonnes + divider)
+✓ Section wrapper (.section-inner max-width 1000px)
+✓ CTA blocks (vert ou rouge, avec icon)
+✓ Feature grid (2 colonnes responsive)
+✓ Stats row (3 stat cards)
+✓ Boutons (primary/secondary, avec hover)
+</pre>
+
+---
+
+<h2>5. Pages à créer en priorité</h2>
+
+<div class="box">
+<strong>Phase 1 (URGENT) — Pour lancer le site :</strong>
+<ul>
+  <li><strong>Blog.html</strong> — Actualités & SEO (articles de blog) — critère Google</li>
+  <li><strong>Tarifs.html</strong> — Page tarifaire détaillée — conversion directe</li>
+  <li><strong>À-propos.html</strong> — Crédibilité & transparence — building trust</li>
+</ul>
+</div>
+
+<div class="box warning">
+<strong>Phase 2 (IMPORTANT) — Pour la maturation :</strong>
+<ul>
+  <li><strong>Tours-packages.html</strong> — Détail des offres Vaudou Heritage</li>
+  <li><strong>Galerie.html</strong> — Portfolio complet avec filtres</li>
+  <li><strong>Contact.html</strong> — Formulaire + carte localisation</li>
+</ul>
+</div>
+
+---
+
+<h2>6. Template HTML pour les nouvelles pages</h2>
+
+<p>Copie cette structure pour créer chaque nouvelle page :</p>
+
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;[PAGE TITLE] — Arnaud AGBOYIHO&lt;/title&gt;
+  &lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"&gt;
+  &lt;style&gt;
+    /* COPIE LES STYLES DE site_arnaud_home.html (NAV + FOOTER + TOKENS) */
+    /* PUIS AJOUTE TES STYLES SPÉCIFIQUES À CETTE PAGE */
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;!-- NAV --&gt;
+&lt;nav&gt; [COPIE DE site_arnaud_home.html] &lt;/nav&gt;
+
+&lt;!-- HERO ou INTRO SECTION --&gt;
+&lt;section style="padding: 80px 20px;"&gt;
+  &lt;div class="section-inner"&gt;
+    &lt;div class="sec-label"&gt;[PAGE LABEL]&lt;/div&gt;
+    &lt;h1 style="..."&gt;Titre de la page&lt;/h1&gt;
+    &lt;p&gt;Description...&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- CONTENU SPÉCIFIQUE --&gt;
+[TON CONTENU]
+
+&lt;!-- FOOTER --&gt;
+&lt;footer&gt; [COPIE DE site_arnaud_home.html] &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+---
+
+<h2>7. SEO & Performance (important !)</h2>
+
+<ul>
+  <li><strong>Chaque page</strong> doit avoir une balise <code>&lt;title&gt;</code> unique avec "Arnaud" ou "ArnaudPro"</li>
+  <li><strong>Meta descriptions</strong> : 155–160 caractères pour chaque page</li>
+  <li><strong>H1</strong> : Un seul par page, descriptif et unique</li>
+  <li><strong>Images</strong> : optimisées, avec alt text en français</li>
+  <li><strong>URLs lisibles</strong> : site.com/blog, site.com/tarifs, site.com/contact (pas de numéros ou paramètres)</li>
+  <li><strong>Mobile-first</strong> : teste toujours sur téléphone d'abord (tu as la plupart de tes visiteurs là)</li>
+</ul>
+
+---
+
+<h2>8. Prochaines étapes concrètes</h2>
+
+<div class="box success">
+<strong>✅ Étape 1 : Déployer la homepage</strong>
+<ul>
+  <li>Héberge <code>site_arnaud_home.html</code> sur un serveur (Netlify gratuit, ou serveur web)</li>
+  <li>Crée un domaine ou sous-domaine (arnaud.pro, arnauldpro.com, etc.)</li>
+  <li>Partage le lien partout (WhatsApp, portfolio, réseaux sociaux)</li>
+</ul>
+</div>
+
+<div class="box success">
+<strong>✅ Étape 2 : Créer les pages prioritaires</strong>
+<ul>
+  <li>Blog.html (3–5 articles de lancement)</li>
+  <li>Tarifs.html (tableau tarifaire complet)</li>
+  <li>À-propos.html (présentation personnelle)</li>
+</ul>
+</div>
+
+<div class="box success">
+<strong>✅ Étape 3 : Intégrer les pages au menu</strong>
+<ul>
+  <li>Mets à jour la <code>&lt;nav&gt;</code> pour linker vers les nouvelles pages</li>
+  <li>Ajoute des CTA internes (boutons "Lire plus", "Voir tarifs", etc.)</li>
+</ul>
+</div>
+
+---
+
+<h2>9. Conseils finaux</h2>
+
+<ul>
+  <li><strong>Cohérence visuelle</strong> : réutilise toujours le même design system (couleurs, spacings, bordures arrondies)</li>
+  <li><strong>Performances</strong> : garde les fichiers < 100 KB pour chargement rapide (important au Bénin avec Internet variable)</li>
+  <li><strong>Test mobile</strong> : 70 % de tes visiteurs seront sur téléphone — optimise pour ça d'abord</li>
+  <li><strong>WhatsApp omniprésent</strong> : chaque page doit avoir un CTA WhatsApp facilement accessible</li>
+  <li><strong>Analytics</strong> : Ajoute Google Analytics pour tracker les comportements (gratuit)</li>
+</ul>
+
+---
+
+<p style="text-align: center; margin-top: 60px; color: #999;">
+<strong>Architecture conçue pour scalabilité.</strong><br>
+Questions ? Retour à l'homepage pour relancer la conversation.
+</p>
+
+</body>
+</html>
